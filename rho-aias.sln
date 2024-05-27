@@ -30,6 +30,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "common", "common", "{14DFA2
 		src\Directory.Build.props = src\Directory.Build.props
 	EndProjectSection
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Chaldea.Fate.RhoAias.Security.WAF", "src\Chaldea.Fate.RhoAias.Security.WAF\Chaldea.Fate.RhoAias.Security.WAF.csproj", "{01D12A3F-90F6-45AD-9A53-1A51BEAB04C5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -76,6 +78,10 @@ Global
 		{68BE5BA5-31B9-4ED6-8B1C-7F818AAA9CBE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{68BE5BA5-31B9-4ED6-8B1C-7F818AAA9CBE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{68BE5BA5-31B9-4ED6-8B1C-7F818AAA9CBE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{01D12A3F-90F6-45AD-9A53-1A51BEAB04C5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{01D12A3F-90F6-45AD-9A53-1A51BEAB04C5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{01D12A3F-90F6-45AD-9A53-1A51BEAB04C5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{01D12A3F-90F6-45AD-9A53-1A51BEAB04C5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -91,6 +97,7 @@ Global
 		{53BD0F2A-05B4-406C-A487-78318521B86F} = {0CB9EEC9-9F2A-41B3-ADA4-D5177D80822E}
 		{D8FE08E6-3E3A-41C7-8D73-9D3BE14932AF} = {0CB9EEC9-9F2A-41B3-ADA4-D5177D80822E}
 		{68BE5BA5-31B9-4ED6-8B1C-7F818AAA9CBE} = {0CB9EEC9-9F2A-41B3-ADA4-D5177D80822E}
+		{01D12A3F-90F6-45AD-9A53-1A51BEAB04C5} = {0CB9EEC9-9F2A-41B3-ADA4-D5177D80822E}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {828DE202-19FE-4CAD-9E30-54D55E5A87DA}
