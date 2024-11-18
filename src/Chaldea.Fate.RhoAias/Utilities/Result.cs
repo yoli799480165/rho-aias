@@ -48,6 +48,7 @@ public struct Result<T> where T : class
 
 /*
  * Module
+ * 001-100: common
  * 100-199: clients
  * 200-299: proxies
  * 300-399: certs
