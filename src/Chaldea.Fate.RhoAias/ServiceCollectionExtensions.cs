@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.Extensions.Configuration;
 using Yarp.ReverseProxy.Forwarder;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.Options;
 
 namespace Microsoft.Extensions.DependencyInjection;
 
@@ -59,8 +60,7 @@ public static class ServiceCollectionExtensions
     {
         builder.ConfigureKestrel((context, serverOptions) =>
         {
-            var options = new RhoAiasServerOptions();
-            context.Configuration.GetSection("RhoAias:Server").Bind(options);
+            var options = serverOptions.ApplicationServices.GetRequiredService<IOptions<RhoAiasServerOptions>>().Value;
             var certificateSelector = serverOptions.ApplicationServices.GetService<IServerCertificateSelector>();
             serverOptions.Listen(IPAddress.Any, options.Bridge);
             serverOptions.Listen(IPAddress.Any, options.Http);
@@ -91,7 +91,7 @@ public static class ServiceCollectionExtensions
         builder.Services.AddHostedService<ServerHostedService>();
         builder.Services.AddHostedService<CertRenewJob>();
         builder.WebHost.ConfigureRhoAiasServer();
-        var configBuilder = new RhoAiasConfigurationBuilder(builder.Services, builder.Configuration);
+        var configBuilder = new RhoAiasConfigurationBuilder(builder.Services, builder.Configuration, builder.WebHost);
         config?.Invoke(configBuilder);
         return builder;
     }

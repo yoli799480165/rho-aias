@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -10,18 +11,21 @@ public interface IRhoAiasConfigurationBuilder
 {
     IServiceCollection Services { get; }
     IConfiguration Configuration { get; }
+    IWebHostBuilder WebHost { get; }
 }
 
 internal class RhoAiasConfigurationBuilder : IRhoAiasConfigurationBuilder
 {
-    public RhoAiasConfigurationBuilder(IServiceCollection services, IConfiguration configuration)
+    public RhoAiasConfigurationBuilder(IServiceCollection services, IConfiguration configuration, IWebHostBuilder webHost)
     {
         Services = services;
         Configuration = configuration;
+        WebHost = webHost;
     }
 
     public IServiceCollection Services { get; }
     public IConfiguration Configuration { get; }
+    public IWebHostBuilder WebHost { get; }
 }
 
 public interface IRhoAiasApplicationBuilder

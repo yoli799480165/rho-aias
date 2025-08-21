@@ -24,7 +24,7 @@ internal sealed class SpaDefaultPageMiddleware
 
         var app = spaBuilder.ApplicationBuilder;
         var options = spaBuilder.Options;
-        var serverOptions = app.ApplicationServices.GetService<IOptions<RhoAiasServerOptions>>().Value;
+        var dashboardOptions = app.ApplicationServices.GetRequiredService<IOptions<RhoAiasDashboardOptions>>().Value;
 
         // Rewrite all requests to the default page
         app.Use((context, next) =>
@@ -35,7 +35,7 @@ internal sealed class SpaDefaultPageMiddleware
                 return next(context);
             }
 
-            if (context.Connection.LocalPort != serverOptions.Bridge)
+            if (context.Connection.LocalPort != dashboardOptions.Port)
             {
                 return next(context);
             }
@@ -61,7 +61,7 @@ internal sealed class SpaDefaultPageMiddleware
                 return next(context);
             }
 
-            if (context.Connection.LocalPort != serverOptions.Bridge)
+            if (context.Connection.LocalPort != dashboardOptions.Port)
             {
                 return next(context);
             }

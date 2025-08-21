@@ -89,7 +89,7 @@ export const layout: RunTimeLayoutConfig = ({ initialState, setInitialState }) =
     ],
     links: isDev
       ? [
-          <a href="http://localhost:8024/swagger/index.html" target="_blank">
+          <a href="http://localhost:8080/swagger/index.html" target="_blank">
             <LinkOutlined />
             <span>OpenAPI 文档</span>
           </a>,

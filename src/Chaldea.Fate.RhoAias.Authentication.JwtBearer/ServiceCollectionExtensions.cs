@@ -26,7 +26,8 @@ public static class ServiceCollectionExtensions
             {
                 x.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
                 x.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-            }).AddCookie(cfg => cfg.SlidingExpiration = true)
+            })
+            .AddCookie(cfg => cfg.SlidingExpiration = true)
             .AddJwtBearer(x =>
             {
                 x.RequireHttpsMetadata = true;

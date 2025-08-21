@@ -9,15 +9,16 @@
  *
  * @doc https://umijs.org/docs/guides/proxy
  */
+const baseUrl = 'http://127.0.0.1:8080';
 export default {
   dev: {
     '/api': {
-      target: 'http://127.0.0.1:8024',
+      target: baseUrl,
       changeOrigin: true,
       pathRewrite: { '^': '' },
     },
     '/userhub': {
-      target: 'http://127.0.0.1:8024',
+      target: baseUrl,
       ws: true
     }
   },
