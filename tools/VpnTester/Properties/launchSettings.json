@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "VpnTester": {
+      "commandName": "Project",
+      "commandLineArgs": "--listen *:8024 --local 10.8.0.1"
+    }
+  }
+}

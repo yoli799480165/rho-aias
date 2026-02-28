@@ -1,0 +1,68 @@
+x-vpn-common: &vpn-common
+  image: chaldea/vpn
+  build:
+    dockerfile: ./docker/Dockerfile.vpn
+    context: ../
+  cap_add:
+    - NET_ADMIN
+  devices:
+    - /dev/net/tun
+
+x-socket-common: &socket-common
+  image: chaldea/dotnet:9.0-net
+  # build:
+  #   dockerfile: ./docker/Dockerfile.socket
+  #   context: ../
+
+services:
+  vpn-server:
+    <<: *vpn-common
+    container_name: vpn-server
+    entrypoint: ./VpnTester --listen 0.0.0.0:8024 --local 10.8.0.1
+    networks:
+      - vpnnet1
+      - vpnnet2
+
+  vpn-client1:
+    <<: *vpn-common
+    container_name: vpn-client1
+    entrypoint: ./VpnTester --server vpn-server:8024 --local 10.8.0.2
+    networks:
+      - vpnnet1
+      - vpnsubnet1
+    depends_on:
+      - vpn-server
+
+  vpn-client2:
+    <<: *vpn-common
+    container_name: vpn-client2
+    entrypoint: ./VpnTester --server vpn-server:8024 --local 10.8.0.3
+    networks:
+      - vpnnet2
+      - vpnsubnet2
+    depends_on:
+      - vpn-server
+
+  socket-server:
+    <<: *socket-common
+    container_name: socket-server
+    entrypoint: tail -f /dev/null
+    networks:
+      - vpnsubnet1
+    depends_on:
+      - vpn-client1
+
+  socket-client:
+    <<: *socket-common
+    container_name: socket-client
+    entrypoint: tail -f /dev/null
+    networks:
+      - vpnsubnet2
+    depends_on:
+      - vpn-client2
+
+networks:
+  vpnnet1:
+  vpnnet2:
+  vpnsubnet1:
+  vpnsubnet2:

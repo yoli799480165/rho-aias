@@ -2,7 +2,8 @@
 
 var builder = WebApplication.CreateBuilder(args);
 Log.Logger = new LoggerConfiguration()
-    .ReadFrom.Configuration(builder.Configuration)
+    .WriteTo.Console()
+    .MinimumLevel.Information()
     .CreateLogger();
 builder.Host.UseSerilog();
 builder.Services.AddSwaggerGen();

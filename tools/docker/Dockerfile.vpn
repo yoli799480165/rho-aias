@@ -1,0 +1,12 @@
+FROM chaldea/dotnet:9.0-net AS base
+
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /src
+COPY VpnTester VpnTester
+WORKDIR /src/VpnTester
+RUN dotnet publish VpnTester.csproj -c Release -o /dist
+
+FROM base AS run
+WORKDIR /app
+COPY --from=build /dist .
+ENTRYPOINT ["dotnet", "VpnTester.dll"]
